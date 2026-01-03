@@ -1,0 +1,21 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Compiled Java class files & archives
+*.class
+*.jar
+*.war
+*.ear
+
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Logs & temporary files
+*.log
+hs_err_pid*

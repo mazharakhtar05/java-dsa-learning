@@ -1,6 +1,12 @@
 package oop;
 
+/**
+ * Topic: Default vs Parameterized Constructors (Static Nested Classes)
+ * Fix Note: Parameter 'Brand' changed to lowercase 'brand' so 'this.brand = brand'
+ * properly initializes the instance variable instead of assigning null to itself.
+ */
 public class ConstructorsDemo {
+
     static class car {
         String brand;
         int year;
@@ -15,7 +21,7 @@ public class ConstructorsDemo {
         String brand;
         int year;
 
-        carAdded(String Brand, int year) {
+        carAdded(String brand, int year) {
             this.brand = brand;
             this.year = year;
         }
@@ -27,6 +33,7 @@ public class ConstructorsDemo {
     }
 
     public static void main(String[] args) {
+
         car c1 = new car();
         c1.brand = "BMW";
         c1.year = 2025;

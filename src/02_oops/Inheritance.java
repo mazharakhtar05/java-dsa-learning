@@ -1,3 +1,11 @@
+
+
+/**
+ * Topic: Inheritance in Java
+ * Covers Single, Multi-Level, and Hierarchical inheritance patterns.
+ */
+
+// 1. Single Inheritance: singleInheritanceAnimal -> dog
 class singleInheritanceAnimal {
     void eat() {
         System.out.println("Animal Is Eating...");
@@ -10,6 +18,7 @@ class dog extends singleInheritanceAnimal {
     }
 }
 
+// 2. Multi-Level Inheritance: multiLevelInheritanceAnimal -> Mammal -> otherDog
 class multiLevelInheritanceAnimal {
     void eat() {
         System.out.println("Eatinggg....");
@@ -28,6 +37,25 @@ class otherDog extends Mammal {
     }
 }
 
+// 3. Hierarchical Inheritance: hierarchicalInheritanceAnima -> cat & moreDog
+class hierarchicalInheritanceAnima {
+    void eat() {
+        System.out.println("Animal Is Eating...");
+    }
+}
+
+class cat extends hierarchicalInheritanceAnima {
+    void Meow() {
+        System.out.println("Meeeoowww");
+    }
+}
+
+class moreDog extends hierarchicalInheritanceAnima {
+    void bark() {
+        System.out.println("Barkinggg...");
+    }
+}
+
 public class Inheritance {
     public static void main(String[] args) {
         dog d1 = new dog();
@@ -41,5 +69,15 @@ public class Inheritance {
         d2.bark();
         d2.eat();
         d2.walk();
+        System.out.println();
+
+        moreDog d3 = new moreDog();
+        System.out.println("Hierarchical Inheritance");
+        d3.bark();
+        d3.eat();
+
+        cat c = new cat();
+        c.Meow();
+        c.eat();
     }
 }

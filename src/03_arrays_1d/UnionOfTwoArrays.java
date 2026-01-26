@@ -1,13 +1,25 @@
 import java.util.Arrays;
 
+/**
+ * Problem: Find the union (distinct elements) of two arrays.
+ * Fix Note: Trimmed trailing unused 0s using Arrays.copyOf(unionArray, index).
+ * Time Complexity: O((n + m)^2) | Space Complexity: O(n + m)
+ */
 public class UnionOfTwoArrays {
+
     static int[] unionOfArrayElement(int[] array1, int[] array2) {
         int[] newArray = new int[array1.length + array2.length];
         int[] unionArray = new int[newArray.length];
-        for (int i = 0; i < array1.length; i++) newArray[i] = array1[i];
-        for (int i = 0; i < array2.length; i++) newArray[array1.length + i] = array2[i];
+
+        for (int i = 0; i < array1.length; i++) {
+            newArray[i] = array1[i];
+        }
+        for (int i = 0; i < array2.length; i++) {
+            newArray[array1.length + i] = array2[i];
+        }
 
         int index = 0;
+
         for (int i = 0; i < newArray.length; i++) {
             boolean found = false;
             for (int j = 0; j < index; j++) {
@@ -17,10 +29,12 @@ public class UnionOfTwoArrays {
                 }
             }
             if (!found) {
-                unionArray[index++] = newArray[i];
+                unionArray[index] = newArray[i];
+                index++;
             }
         }
-        return unionArray;
+
+        return Arrays.copyOf(unionArray, index);
     }
 
     public static void main(String[] args) {

@@ -49,7 +49,7 @@ public class MedianOfTwoSortedArrays {
         int size = ans.length;
         double median;
         if (size % 2 == 0) {
-            median = (ans[(size / 2) - 1] + ans[(size / 2)]) / 2;
+            median = (ans[(size / 2) - 1] + ans[(size / 2)]) / 2.0;
         } else {
             median = ans[size / 2];
         }

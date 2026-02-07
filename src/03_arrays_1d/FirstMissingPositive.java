@@ -1,6 +1,13 @@
+/**
+ * Problem: First Missing Positive (LeetCode 41) — find the smallest missing positive integer (>= 1).
+ * Fix Note: Fixed out-of-bounds print loop and updated scan after sorting to track expected positive = 1.
+ * Time Complexity: O(n^2) | Space Complexity: O(1)
+ */
 public class FirstMissingPositive {
+
     static int firstMissingPositive(int[] nums) {
         int n = nums.length;
+
         for (int i = 0; i < n; i++) {
             for (int j = i + 1; j < n; j++) {
                 if (nums[i] > nums[j]) {
@@ -10,12 +17,15 @@ public class FirstMissingPositive {
                 }
             }
         }
+
+        int expected = 1;
         for (int i = 0; i < n; i++) {
-            if (nums[i] > 0 && nums[i] != i + 1) {
-                return i + 1;
+            if (nums[i] == expected) {
+                expected++;
             }
         }
-        return n + 1;
+
+        return expected;
     }
 
     public static void main(String[] args) {

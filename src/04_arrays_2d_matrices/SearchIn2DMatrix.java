@@ -1,0 +1,26 @@
+/**
+ * Problem: Linear search for a target element in a 2D matrix.
+ * Time Complexity: O(m * n) | Space Complexity: O(1)
+ */
+public class SearchIn2DMatrix {
+
+    static boolean searchMatrix(int[][] matrix, int target) {
+        for (int i = 0; i < matrix.length; i++) {
+            for (int j = 0; j < matrix[i].length; j++) {
+                if (matrix[i][j] == target) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public static void main(String[] args) {
+        int[][] matrix = {
+                {1, 3, 5, 7},
+                {10, 11, 16, 20},
+                {23, 30, 34, 60}
+        };
+        System.out.println(searchMatrix(matrix, 16));
+    }
+}

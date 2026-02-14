@@ -1,3 +1,8 @@
+/**
+ * Problem: Rotate Image / Matrix by 90 Degrees Clockwise in-place (LeetCode 48).
+ * Approach: Step 1 -> Transpose square matrix; Step 2 -> Reverse each row.
+ * Time Complexity: O(n^2) | Space Complexity: O(1)
+ */
 public class RotateMatrix90Clockwise {
 
     static void rotate(int[][] matrix) {
@@ -9,6 +14,18 @@ public class RotateMatrix90Clockwise {
                 int temp = matrix[i][j];
                 matrix[i][j] = matrix[j][i];
                 matrix[j][i] = temp;
+            }
+        }
+
+        // Step 2: Reverse each row
+        for (int i = 0; i < n; i++) {
+            int left = 0, right = n - 1;
+            while (left < right) {
+                int temp = matrix[i][left];
+                matrix[i][left] = matrix[i][right];
+                matrix[i][right] = temp;
+                left++;
+                right--;
             }
         }
     }
